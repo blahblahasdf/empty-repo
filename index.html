@@ -1,226 +1,126 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Weekly Workout Plan</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0c1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Strength | Workout Tracker</title>
 <style>
-:root {
-  --bg:#0f172a; --card:#111827; --card2:#1f2937; --text:#f8fafc; --muted:#cbd5e1;
-  --accent:#38bdf8; --accent2:#22c55e; --danger:#f97316; --border:#334155; --shadow:rgba(0,0,0,.25);
+:root{color-scheme:dark;--bg:#0c1220;--panel:#172131;--edge:#304057;--ink:#f4f7fb;--muted:#a7b6c9;--accent:#78e0c1;--blue:#8cc7ff;--danger:#ff9d9d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--edge);background:#223047;border-radius:12px;padding:10px 13px;min-height:44px;font-weight:650;touch-action:manipulation}button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.shell{max-width:760px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:20px;font-weight:800;letter-spacing:-.04em}.brand span{color:var(--accent)}.alpha{font-size:11px;letter-spacing:.09em;color:var(--muted);text-transform:uppercase}h1{font-size:clamp(28px,6vw,42px);line-height:1.12;letter-spacing:-.045em;margin:5px 0 8px}h2{font-size:18px;line-height:1.25;margin:0 0 10px;letter-spacing:-.015em}p{margin:8px 0 14px}.lead{color:var(--muted);margin-bottom:20px}.eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700}.muted,.small,small{color:var(--muted)}.small,small{font-size:13px}.card{border:1px solid var(--edge);border-radius:18px;background:var(--panel);padding:16px;margin:12px 0}.inline,.heading{display:flex;align-items:center;gap:8px}.heading{justify-content:space-between;align-items:flex-start}.grow{flex:1;min-width:0}.primary{background:var(--accent);border-color:var(--accent);color:#09251e}.full{width:100%;margin-top:10px}.subtle{background:transparent}.danger{color:var(--danger)}.routine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.routine{text-align:left;display:flex;flex-direction:column;gap:5px}.routine span{font-size:12px;font-weight:400;color:var(--muted)}.chosen{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.meter,.track{height:7px;background:#2c3a50;border-radius:10px;overflow:hidden}.meter div,.track i{height:100%;background:var(--accent);display:block}.exercise{padding:0;overflow:hidden}.exercise-head{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:16px;border:0;background:transparent;border-radius:0;font-weight:400}.exercise-head h2{margin:5px 0}.status{width:35px;height:35px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;font-size:22px;color:var(--muted);flex-shrink:0}.status.logged{background:var(--accent);color:#09251e;border-color:var(--accent)}.status.skipped{color:#e4b76c}.exercise-body{border-top:1px solid var(--edge);padding:14px 16px 16px}.bands{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.band,.chip{display:inline-flex;align-items:center;gap:5px;text-transform:capitalize}.band{font-size:13px;color:var(--muted)}.band i,.chip i{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0}.chip{padding:8px 10px;font-size:13px;background:transparent}.chip.selected{border-color:var(--accent);background:#263d43}.tip{color:var(--blue);font-size:13px;margin:0 0 14px}.label,label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 4px}input,select,textarea{background:#101a2a;border:1px solid var(--edge);border-radius:9px;padding:10px;width:100%;min-width:0;font-size:16px;min-height:44px;margin-top:4px}textarea{resize:vertical;min-height:68px}.checkline{display:flex;align-items:center;gap:8px}.checkline input{width:19px;height:19px;min-height:0;accent-color:var(--accent);margin:0}.set-row{border-bottom:1px solid var(--edge);padding:9px 0}.set-label{flex:1;font-size:13px;color:var(--muted)}.set-row input{width:65px;text-align:center;margin:0;font-weight:800;appearance:textfield}.set-row input::-webkit-inner-spin-button{appearance:none}.set-row button{min-width:42px;padding:8px}.set-row .chip{min-width:0}details{border:1px solid var(--edge);border-radius:11px;padding:10px 12px;margin:10px 0}summary{cursor:pointer;font-weight:650;font-size:14px}details p{color:var(--muted);font-size:14px;margin:10px 0 2px}.history-line,.schedule-line{display:flex;flex-direction:column;border-top:1px solid var(--edge);padding:11px 0;gap:3px}.history-line span,.schedule-line span{color:var(--muted);font-size:14px}.schedule-line{flex-direction:row;justify-content:space-between;gap:14px}.schedule-line b{text-align:right;font-size:13px}.metric{display:grid;grid-template-columns:100px 1fr 25px;gap:10px;align-items:center;margin:12px 0;font-size:14px}.plan-item{border-top:1px solid var(--edge);padding:14px 0}.plan-item button{padding:7px 10px}.fields{margin-bottom:8px}.empty{color:var(--muted)}nav{position:fixed;bottom:0;left:0;right:0;background:#101a2af5;backdrop-filter:blur(12px);border-top:1px solid var(--edge);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}nav button{background:transparent;border:0;border-radius:9px;flex:1;max-width:145px;padding:7px 4px;color:var(--muted);font-size:12px;min-height:54px}nav button span{display:block;font-size:21px;line-height:1.2}nav button.active{color:var(--accent);background:#203238}#notice{background:#4d2830;border:1px solid var(--danger);border-radius:10px;padding:12px;margin:12px 0;color:#ffd9d9}@media(max-width:360px){.shell{padding-left:10px;padding-right:10px}.exercise-body{padding:12px}.set-row input{width:54px}.set-row button{min-width:36px}.inline{gap:5px}}
+</style></head><body><div class="shell"><header><div class="brand"><span>STRENGTH</span> / 2027</div><div class="alpha">Alpha 1 · local</div></header><div id="notice" role="alert" hidden></div><main id="main"></main></div><nav aria-label="Main navigation"><button data-view="today"><span aria-hidden="true">◉</span>Today</button><button data-view="progress"><span aria-hidden="true">↗</span>Progress</button><button data-view="history"><span aria-hidden="true">≡</span>History</button><button data-view="plan"><span aria-hidden="true">▤</span>Plan</button><button data-view="data"><span aria-hidden="true">⚙</span>Data</button></nav><script>(function app(){
+"use strict";
+const $=s=>document.querySelector(s), key="fitness-tracker.v1", colors=["yellow","green","red","blue","black"], palette={yellow:"#eab308",green:"#22c55e",red:"#ef4444",blue:"#60a5fa",black:"#64748b"};
+const catalog={
+ push:{name:"Tempo push-ups",group:"Chest",kind:"bodyweight",guide:"Use your familiar comfortable hand width, elbows naturally angled from your torso. Brace like a plank; lower for 3 seconds, no bounce, then press smoothly. Stop before shoulder discomfort or form breaks."},
+ fly:{name:"Chest flies",group:"Chest",kind:"band",guide:"Mid-chest anchor behind you. Stagger your stance, keep a small fixed elbow bend, sweep upper arms together at chest height. Control the return; do not stretch the arms far behind your torso."},
+ row:{name:"Standing rows",group:"Back",kind:"band",guide:"Mid-height anchor, face door. Begin with light tension, chest tall, elbows toward lower ribs. Pause briefly, then return under control. Keep distance and stance consistent."},
+ lateral:{name:"Lateral raises",group:"Shoulders",kind:"band",guide:"Stand on the band. Raise arms out and slightly forward, elbows softly bent, to a comfortable height near shoulder level. No shrug, swing or forced range. Trial red only if clean; yellow is fine."},
+ triceps:{name:"Triceps pressdowns",group:"Triceps",kind:"band",guide:"High anchor, face door. Keep upper arms close to ribs and fairly still. Straighten elbows to bring handles toward thighs; return slowly. The forearms pivot, not the whole arm."},
+ split:{name:"Split squats",group:"Legs",kind:"bodyweight",side:true,guide:"Feet on two parallel tracks, one forward and one back. Hold support if needed. Lower by bending both knees, keep front foot planted and knee tracking over toes; drive up. Repeat on each side."},
+ rdl:{name:"Romanian deadlifts",group:"Legs",kind:"band",guide:"Stand on band with feet hip-width. Soft knees, neutral back, hips travel backward as hands descend close to legs. Stop at a comfortable hamstring stretch; extend hips to stand. Start light; avoid rounding or leaning back."},
+ seated:{name:"Seated lat pulldowns",group:"Back",kind:"band",guide:"High anchor, face door seated. Hands in comfortable neutral grip, elbows pull down toward ribs, chest tall. Avoid leaning far back or pulling behind your head. Control the return."},
+ overhead:{name:"Overhead presses",group:"Shoulders",kind:"band",guide:"Stand on band, handles at shoulders, elbows slightly forward. Brace abs and glutes, press overhead smoothly without arching back. Lower under control through comfortable range."},
+ curl:{name:"Biceps curls",group:"Biceps",kind:"band",guide:"Stand on band. Elbows near sides, wrists straight, no torso swing. Curl smoothly, lower fully under control. Keep stance consistent."},
+ face:{name:"Face pulls",group:"Shoulders",kind:"band",guide:"High or upper-middle anchor, pull toward face, hands separating toward sides of head. Elbows out comfortably, avoid leaning or shrugging. Prioritize control over load."},
+ pallof:{name:"Pallof presses",group:"Core",kind:"band",side:true,guide:"Chest-height anchor, stand sideways. Hold handles at chest, press straight out and hold 2–3 seconds, resisting rotation. Return slowly. Repeat on each side."},
+ single:{name:"Single-arm kneeling lat pulldowns",group:"Back",kind:"band",side:true,guide:"High anchor, kneel facing door. Start arm overhead with comfortable reach, bend elbow and draw it toward hip pocket. Keep torso stable. This is not a straight-arm sweep. Repeat both sides."},
+ squat:{name:"Squats",group:"Legs",kind:"bodyweight",guide:"Feet about shoulder-width, sit down and back with knees tracking over toes. Maintain comfortable depth and neutral spine; drive up through feet. Start bodyweight, add band only when controlled."}
+};
+const p=(id,sets,min,max,bands=[])=>({id,sets,min,max,bands});
+const defaults={A:[p("push",3,10,15),p("fly",2,12,15,["blue","yellow"]),p("row",3,10,15,["blue","red"]),p("lateral",2,10,15,["red"]),p("triceps",2,10,15,["blue","red"]),p("split",2,8,12),p("rdl",2,10,15,["yellow"])],B:[p("seated",3,10,15,["blue","red"]),p("overhead",3,10,12,["red"]),p("curl",3,10,15,["blue","red"]),p("face",2,12,15,["blue","yellow"]),p("rdl",2,10,15,["yellow"]),p("pallof",2,12,12,["blue","red"])],C:[p("push",3,10,15),p("single",3,10,15,["blue","red"]),p("fly",2,12,15,["blue","yellow"]),p("lateral",2,10,15,["red"]),p("curl",2,10,15,["blue","red"]),p("triceps",2,10,15,["blue","red"]),p("squat",2,10,15)]};
+const names={A:"Chest priority",B:"Back, shoulders & biceps",C:"Upper-body hypertrophy",Custom:"Custom workout"};
+const copy=x=>JSON.parse(JSON.stringify(x)), fresh=()=>({schemaVersion:1,plans:copy(defaults),custom:{},sessions:[]});
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+const date=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")};
+const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], schedule=["A","Bike","Rest","B","Bike","C","Flexible"];
+let state=fresh(), storageError="", blocked=false, view="today", chosen=schedule[new Date().getDay()], planDay="A", activeId=null, expanded=new Set(), progressId="push";
+function validBands(b){return Array.isArray(b)&&b.every(c=>colors.includes(c))&&new Set(b).size===b.length}
+function validate(s){
+ if(!s||s.schemaVersion!==1||!s.plans||!s.custom||!Array.isArray(s.sessions))throw Error("Unsupported or invalid backup.");
+ const all={...catalog,...s.custom};
+ for(const [id,e] of Object.entries(s.custom)){if(!/^custom-[a-zA-Z0-9-]+$/.test(id)||typeof e.name!=="string"||!e.name.trim()||!["band","bodyweight"].includes(e.kind)||typeof e.group!=="string"||typeof e.guide!=="string"||typeof e.side!=="boolean")throw Error("Invalid custom exercise.")}
+ function prescription(e){if(!Object.hasOwn(all,e.id)||!Number.isInteger(e.sets)||e.sets<1||e.sets>20||!Number.isInteger(e.min)||!Number.isInteger(e.max)||e.min<1||e.max<e.min||e.max>200||!validBands(e.bands))throw Error("Invalid exercise prescription.")}
+ for(const r of ["A","B","C"]){if(!Array.isArray(s.plans[r]))throw Error("Missing routine.");s.plans[r].forEach(prescription)}
+ const ids=new Set();
+ for(const x of s.sessions){if(typeof x.id!=="string"||ids.has(x.id)||! /^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Object.hasOwn(names,x.routine)||!["draft","completed"].includes(x.status)||!Array.isArray(x.exercises)||typeof x.notes!=="string")throw Error("Invalid workout.");ids.add(x.id);for(const e of x.exercises){prescription(e);if(!["pending","logged","skipped"].includes(e.status)||typeof e.notes!=="string"||!Array.isArray(e.entries)||e.entries.length>20||!validBands(e.working)||typeof e.individual!=="boolean"||e.entries.some(t=>!Number.isInteger(t.reps)||t.reps<0||t.reps>200||!validBands(t.bands)))throw Error("Invalid set record.");}}
+ return s;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#020617 0%,var(--bg) 100%);color:var(--text);line-height:1.45}
-.wrap{width:min(980px,100%);margin:0 auto;padding:18px 14px 32px}
-header{padding:16px 2px 10px}
-h1{margin:0 0 6px;font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.03em}
-.subtitle,.goal,p,li{color:var(--muted)}
-.updated{display:inline-block;margin-top:10px;padding:6px 10px;border-radius:999px;color:#dcfce7;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);font-size:.85rem;font-weight:800}
-.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:12px 0;background:linear-gradient(180deg,rgba(2,6,23,.98),rgba(15,23,42,.94));backdrop-filter:blur(10px);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 13px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 4px 18px var(--shadow)}
-.tab.active{background:var(--accent);color:#001827;border-color:var(--accent)}
-.panel{display:none;animation:fade .15s ease-in}
-.panel.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-.card{background:rgba(17,24,39,.94);border:1px solid var(--border);border-radius:18px;padding:16px;margin:10px 0 16px;box-shadow:0 12px 28px var(--shadow)}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
-h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}
-.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.83rem;font-weight:700;white-space:nowrap}
-.section{margin-top:14px;background:rgba(31,41,55,.75);border:1px solid var(--border);border-radius:14px;padding:13px}
-.section h3{margin:0 0 10px;font-size:1.05rem}
-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;font-size:.95rem}
-th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
-th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
-tr:last-child td{border-bottom:0}
-details{background:rgba(15,23,42,.8);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:9px 0}
-summary{cursor:pointer;font-weight:800}
-.note{border-left:4px solid var(--accent);padding:10px 12px;background:rgba(14,165,233,.09);border-radius:10px;color:var(--muted);margin-top:12px}
-.warn{border-left-color:var(--danger);background:rgba(249,115,22,.08)}
-.buttons{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
-.btn{border:1px solid var(--border);background:var(--card2);color:var(--text);border-radius:12px;padding:10px 12px;font-weight:800;cursor:pointer}
-.btn.primary{background:var(--accent);color:#001827;border-color:var(--accent)}
-.footer{color:var(--muted);font-size:.86rem;margin:18px 2px 0}
-@media(max-width:640px){.wrap{padding:12px 10px 28px}.card{padding:13px;border-radius:16px}th,td{padding:9px 6px;font-size:.9rem}.top{flex-direction:column}.badge{align-self:flex-start}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header>
-  <h1>Weekly Workout Plan</h1>
-  <p class="subtitle">Bike + band strength, two structured strength days, Friday protected. Built for quick phone reference.</p>
-  <span class="updated">Phase 2 — bands + structured strength · Aug 2026</span>
-</header>
-<nav class="tabs" aria-label="Workout days"><button class="tab" data-tab="sat">Sat</button><button class="tab" data-tab="sun">Sun</button><button class="tab" data-tab="mon">Mon</button><button class="tab" data-tab="tue">Tue</button><button class="tab" data-tab="wed">Wed</button><button class="tab" data-tab="thu">Thu</button><button class="tab" data-tab="fri">Fri</button><button class="tab" data-tab="daily">Daily</button><button class="tab" data-tab="guide">How-to</button></nav>
-<main>
-<section id="sat" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Saturday — HIIT Bike</h2><p class="goal">One genuinely hard cardio stimulus without extending workout time.</p></div>
-      <span class="badge">30 min</span>
-    </div>
-    <div class="section"><h3>Ride plan</h3><table><thead><tr><th>Time</th><th>Resistance</th><th>Effort</th></tr></thead><tbody><tr><td>0–4 min</td><td>30–35</td><td>Easy warm-up</td></tr><tr><td>4–6 min</td><td>37–40</td><td>Moderate warm-up</td></tr><tr><td>6–21 min</td><td>6 rounds: 1 min hard / 90 sec easy</td><td>Hard = 50–55; easy = 30–35</td></tr><tr><td>21–25 min</td><td>40–45</td><td>Moderate steady</td></tr><tr><td>25–30 min</td><td>30–35</td><td>Cool down</td></tr></tbody></table></div><div class="section"><h3>Note</h3><p>Hard intervals should feel hard, but controlled. Keep easy intervals genuinely easy.</p></div>
-  </div>
-</section>
-
-<section id="sun" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Sunday — Strength A</h2><p class="goal">Full band session with extra emphasis on lats and rows. Quality first; learn the movements and progress resistance over time.</p></div>
-      <span class="badge">30–40 min</span>
-    </div>
-    <div class="section"><h3>Strength A</h3><table><thead><tr><th>Exercise</th><th>Target</th></tr></thead><tbody>
-      <tr><td>Controlled push-ups</td><td>2 sets of 15–17. These count as the daily push-up work; optional 3rd set only if form stays excellent.</td></tr>
-      <tr><td>Resistance Band Lat Pulldown</td><td>3 sets of 10–15</td></tr>
-      <tr><td>Straight-Arm Band Pulldown</td><td>2 sets of 10–15</td></tr>
-      <tr><td>Resistance Band Face Pull</td><td>2 sets of 12–20</td></tr>
-      <tr><td>Standing Resistance Band Row</td><td>3 sets of 10–15</td></tr>
-      <tr><td>Standing Band Biceps Curl</td><td>2 sets of 10–15</td></tr>
-      <tr><td>Pallof Press</td><td>2 sets of 10–15 each side</td></tr>
-      <tr><td>Reverse lunges or chair squats</td><td>2 sets of 8–12 each leg, or 10–15 squats</td></tr>
-    </tbody></table></div>
-    <div class="section"><h3>Optional finish</h3><p>10-minute genuinely easy Peloton spin at resistance 30–35 if you want it. Strength is the workout; the spin is optional.</p></div>
-    <div class="note">Band rule: start each rep with light tension already in the band. Use a resistance/setup that makes the last few reps meaningful while leaving about 2–3 clean reps in reserve.</div>
-  </div>
-</section>
-
-<section id="mon" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Monday — New Baseline Steady Bike</h2><p class="goal">A better version of the old ride: sustainable, but no longer passive.</p></div>
-      <span class="badge">30 min</span>
-    </div>
-    <div class="section"><h3>Ride plan</h3><table><thead><tr><th>Time</th><th>Resistance</th><th>Effort</th></tr></thead><tbody><tr><td>0–4 min</td><td>33–37</td><td>Warm-up</td></tr><tr><td>4–8 min</td><td>40</td><td>Moderate</td></tr><tr><td>8–12 min</td><td>45</td><td>Working</td></tr><tr><td>12–16 min</td><td>47</td><td>Working+</td></tr><tr><td>16–20 min</td><td>45</td><td>Working</td></tr><tr><td>20–24 min</td><td>42</td><td>Moderate</td></tr><tr><td>24–27 min</td><td>45</td><td>Working</td></tr><tr><td>27–30 min</td><td>33–37</td><td>Cool down</td></tr></tbody></table></div><div class="section"><h3>Note</h3><p>Useful target: gradually move old 250–260 calorie rides toward the 275–300 range when heat, sleep, and soreness cooperate.</p></div>
-  </div>
-</section>
-
-<section id="tue" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Tuesday — Tempo Bike</h2><p class="goal">Sustained uncomfortable-but-controlled work.</p></div>
-      <span class="badge">30 min</span>
-    </div>
-    <div class="section"><h3>Ride plan</h3><table><thead><tr><th>Time</th><th>Resistance</th><th>Effort</th></tr></thead><tbody><tr><td>0–5 min</td><td>33–40</td><td>Warm-up</td></tr><tr><td>5–10 min</td><td>45–48</td><td>Strong</td></tr><tr><td>10–12 min</td><td>35–37</td><td>Easy</td></tr><tr><td>12–17 min</td><td>47–50</td><td>Strong</td></tr><tr><td>17–19 min</td><td>35–37</td><td>Easy</td></tr><tr><td>19–24 min</td><td>47–52</td><td>Strong</td></tr><tr><td>24–27 min</td><td>40–45</td><td>Moderate</td></tr><tr><td>27–30 min</td><td>30–35</td><td>Cool down</td></tr></tbody></table></div><div class="section"><h3>Note</h3><p>Strong blocks should feel like RPE 7–8/10: hard, but not a death march.</p></div>
-  </div>
-</section>
-
-<section id="wed" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Wednesday — Strength B</h2><p class="goal">Same six core band movements, with extra emphasis on straight-arm pulls, face pulls, and anti-rotation core.</p></div>
-      <span class="badge">30–40 min</span>
-    </div>
-    <div class="section"><h3>Strength B</h3><table><thead><tr><th>Exercise</th><th>Target</th></tr></thead><tbody>
-      <tr><td>Controlled push-ups</td><td>2 sets of 15–17. These count as the daily push-up work; optional 3rd set only if form stays excellent.</td></tr>
-      <tr><td>Resistance Band Lat Pulldown</td><td>2 sets of 10–15</td></tr>
-      <tr><td>Straight-Arm Band Pulldown</td><td>3 sets of 10–15</td></tr>
-      <tr><td>Resistance Band Face Pull</td><td>3 sets of 12–20</td></tr>
-      <tr><td>Standing Resistance Band Row</td><td>2 sets of 10–15</td></tr>
-      <tr><td>Standing Band Biceps Curl</td><td>2 sets of 10–15</td></tr>
-      <tr><td>Pallof Press</td><td>3 sets of 10–15 each side</td></tr>
-      <tr><td>Glute bridges or chair squats</td><td>2 sets of 15–20 bridges, or 10–15 squats</td></tr>
-    </tbody></table></div>
-    <div class="section"><h3>Optional finish</h3><p>10-minute genuinely easy Peloton spin at resistance 30–35 if you want it. No output target.</p></div>
-    <div class="note">A/B both use all six band exercises. The set counts shift the emphasis so the total weekly pulling volume is useful without turning each session into endless redundant sets.</div>
-  </div>
-</section>
-
-<section id="thu" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Thursday — Progression Bike</h2><p class="goal">Your familiar ladder, upgraded slightly.</p></div>
-      <span class="badge">30 min</span>
-    </div>
-    <div class="section"><h3>Current ladder</h3><table><thead><tr><th>Block</th><th>Resistance</th><th>Time</th></tr></thead><tbody><tr><td>1</td><td>33</td><td>2 min</td></tr><tr><td>2</td><td>37</td><td>2 min</td></tr><tr><td>3</td><td>40</td><td>2 min</td></tr><tr><td>4</td><td>45</td><td>2 min</td></tr><tr><td>5</td><td>50</td><td>2 min</td></tr><tr><td>6</td><td>52</td><td>2 min</td></tr><tr><td>7</td><td>50</td><td>2 min</td></tr><tr><td>8</td><td>45</td><td>2 min</td></tr><tr><td>9</td><td>40</td><td>2 min</td></tr><tr><td>10</td><td>45</td><td>2 min</td></tr><tr><td>11</td><td>50</td><td>2 min</td></tr><tr><td>12</td><td>45</td><td>2 min</td></tr><tr><td>13</td><td>40</td><td>2 min</td></tr><tr><td>14</td><td>37</td><td>2 min</td></tr><tr><td>15</td><td>33</td><td>2 min</td></tr></tbody></table></div><div class="section"><h3>Later upgrade</h3><p>When current version feels sustainable: 35, 38, 42, 47, 52, 55, 52, 47, 42, 47, 52, 47, 42, 38, 35.</p></div>
-  </div>
-</section>
-
-<section id="fri" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Friday — Rest / Optional Light Bands</h2><p class="goal">Protect the night with your wife. No Peloton obligation. If time appears before dinner, a short accessory session is allowed.</p></div>
-      <span class="badge">Off / 15–20 min optional</span>
-    </div>
-    <div class="section"><h3>Optional light band session</h3><table><thead><tr><th>Exercise</th><th>Target</th></tr></thead><tbody>
-      <tr><td>Resistance Band Face Pull</td><td>2 sets of 15</td></tr>
-      <tr><td>Straight-Arm Band Pulldown</td><td>2 sets of 15</td></tr>
-      <tr><td>Pallof Press</td><td>2 sets of 10–15 each side</td></tr>
-      <tr><td>Standing Band Biceps Curl</td><td>1–2 easy sets of 15 if arms and wrist feel good</td></tr>
-    </tbody></table></div>
-    <div class="section"><h3>Rules</h3><ul><li>Optional means optional.</li><li>No Peloton obligation and no make-up workout.</li><li>Keep resistance lighter than Sunday/Wednesday working sets.</li><li>If family plans take the time, Friday remains a successful rest day.</li></ul></div>
-  </div>
-</section>
-
-<section id="daily" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>Daily Light Strength</h2><p class="goal">Keep the small daily ritual without duplicating the full band sessions.</p></div>
-      <span class="badge">5–10 min</span>
-    </div>
-    <div class="section">
-      <h3>Default daily work</h3>
-      <table><thead><tr><th>Exercise</th><th>Target</th></tr></thead><tbody>
-        <tr><td>Controlled push-ups</td><td>2 sets of 15–17. Slow and clean; stop before form degrades.</td></tr>
-        <tr><td>Sit-ups</td><td>2 sets of 25 controlled reps</td></tr>
-        <tr><td>Light curls — band preferred</td><td>1–2 sets of 15–25 if arms and wrist feel good. On Strength A/B, the working curl sets already count.</td></tr>
-        <tr><td>Optional side plank</td><td>20–30 sec each side</td></tr>
-      </tbody></table>
-    </div>
-    <div class="section">
-      <h3>What changed</h3>
-      <ul>
-        <li>No mandatory daily rows. Rows now live mainly in Strength A/B alongside pulldowns and face pulls.</li>
-        <li>The jug is still fine for curls or rows if you enjoy it, but the band handles are the default if they are more comfortable for the wrist.</li>
-        <li>Lateral raises remain paused for now.</li>
-      </ul>
-    </div>
-    <div class="note">Sunday and Wednesday already contain the daily push-up and curl work. Do not automatically add another full daily block on top of the structured session.</div>
-  </div>
-</section>
-
-<section id="guide" class="panel">
-  <div class="card">
-    <div class="top">
-      <div><h2>How-to Guide</h2><p class="goal">Quick setup and form refreshers. Use exercise names to look up video demos until each movement feels natural.</p></div>
-      <span class="badge">Reference</span>
-    </div>
-    <div class="section"><h3>Band setup & progression</h3>
-      <details><summary>Door anchor setup</summary><p>High anchor: over the top of the closed, latched door. Middle anchor: hinge-side placement. Before working hard, confirm the door is fully closed, the strap is secure, and the band is not rubbing a sharp edge.</p></details>
-      <details><summary>Resistance calibration</summary><p>Current learning baseline: green band. Start with light tension already present at the beginning of the rep. For working sets, aim for 10–15 clean reps with roughly 2–3 good reps still available. Progress one variable at a time: cleaner reps, slightly more starting tension/distance, a stronger band, or stacked bands.</p></details>
-      <details><summary>Handles</summary><p>Use the handles whenever they are comfortable. This tube-band system is designed for them; there is no need to copy loop-band videos that grip bare rubber.</p></details>
-    </div>
-    <div class="section"><h3>The six band exercises</h3>
-      <details><summary>Resistance Band Lat Pulldown</summary><p>High anchor. Face the door and pull your elbows down toward your ribs/back pockets. Keep the chest tall and avoid turning it into a large backward lean.</p></details>
-      <details><summary>Straight-Arm Band Pulldown</summary><p>High anchor. Keep only a small bend in the elbows and mostly freeze that elbow angle. Think about pulling from the armpits/lats as the hands travel toward the thighs.</p></details>
-      <details><summary>Resistance Band Face Pull</summary><p>High or upper-middle anchor. Pull toward the face with elbows out and hands separating toward either side of the head. Focus on rear shoulders and upper back; keep it controlled rather than maximally heavy.</p></details>
-      <details><summary>Standing Resistance Band Row</summary><p>Middle anchor. Begin with light tension, chest tall, shoulders down. Pull toward the lower ribs with elbows traveling back, pause briefly, then return slowly.</p></details>
-      <details><summary>Standing Band Biceps Curl</summary><p>No anchor. Stand on the band and curl the handles while keeping the wrists straight and elbows controlled. Widen the stance or increase band resistance when the set becomes too easy.</p></details>
-      <details><summary>Pallof Press</summary><p>Middle anchor. Stand sideways to the anchor, hold the handles at the chest, press straight out, and resist the band's attempt to rotate your torso. The goal is for the torso to stay almost motionless.</p></details>
-    </div>
-    <div class="section"><h3>Daily / lower body refreshers</h3>
-      <details><summary>Controlled push-ups</summary><p>Keep a solid body line and a braced core. Lower and press deliberately, with elbows roughly 30–45 degrees from the torso. Stop when form starts to deteriorate.</p></details>
-      <details><summary>Sit-ups</summary><p>Use the setup that keeps your lower back comfortable. Move under control and brace rather than yanking through the rep.</p></details>
-      <details><summary>Side plank</summary><p>Forearm on floor, elbow under shoulder, lift hips and hold. Bend knees to make it easier. Keep the supporting shoulder active rather than shrugged.</p></details>
-      <details><summary>Reverse lunges</summary><p>Step one foot backward, lower the back knee toward the floor, then push through the front foot to stand. Keep feet on railroad tracks, not a tightrope.</p></details>
-      <details><summary>Glute bridges</summary><p>Lie on your back, knees bent, feet flat. Squeeze the glutes and lift the hips until shoulders-to-knees form a line.</p></details>
-    </div>
-    <div class="note warn">General rule: muscular effort and ordinary soreness are fine. Stop and adjust for sharp pain, joint pain, recurring wrist/shoulder pain, dizziness, chest pain, or unusual shortness of breath.</div>
-  </div>
-</section>
-</main>
-<div class="buttons">
-  <button class="btn primary" onclick="goToday()">Open today</button>
-  <button class="btn" onclick="showTab('daily')">Open Daily Strength</button>
-  <button class="btn" onclick="showTab('guide')">Open How-to</button>
-</div>
-<p class="footer">Progression rule: improve one variable at a time. For bands: master the movement, then add starting tension/distance, reps, or resistance. For the bike: keep raising the floor while letting the ceiling move when it is ready.</p>
-</div>
-<script>
-const tabs=document.querySelectorAll('.tab'),panels=document.querySelectorAll('.panel');
-function showTab(id){tabs.forEach(t=>t.classList.toggle('active',t.dataset.tab===id));panels.forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'})}
-tabs.forEach(tab=>tab.addEventListener('click',()=>showTab(tab.dataset.tab)));
-function goToday(){const map={0:'sun',1:'mon',2:'tue',3:'wed',4:'thu',5:'fri',6:'sat'};showTab(map[new Date().getDay()]);}
-window.addEventListener('DOMContentLoaded', goToday);
-</script>
-</body>
-</html>
+try{const saved=localStorage.getItem(key);if(saved)state=validate(JSON.parse(saved));}catch(e){storageError="Could not load saved data: "+e.message+". Export or restore before changing anything.";blocked=true}
+function save(){if(blocked){notice();return false}try{localStorage.setItem(key,JSON.stringify(state));storageError="";notice();return true}catch(e){storageError="Not saved — "+e.message+". Export a backup before closing.";notice();return false}}
+function notice(){let n=$("#notice");n.hidden=!storageError;n.textContent=storageError}
+const all=()=>({...catalog,...state.custom}), ex=id=>all()[id], name=id=>ex(id)?.name||id;
+const bandText=b=>b.length?b.map(c=>c[0].toUpperCase()+c.slice(1)).join(" + "):"Bodyweight / no bands";
+function bandPills(b){return b.length?b.map(c=>`<span class="band"><i style="background:${palette[c]}"></i>${esc(c)}</span>`).join(""):`<span class="muted">Bodyweight</span>`}
+function bandButtons(b,action){return `<div class="bands">${colors.map(c=>`<button type="button" class="chip ${b.includes(c)?"selected":""}" data-action="${action}" data-color="${c}" aria-pressed="${b.includes(c)}"><i style="background:${palette[c]}"></i>${c}</button>`).join("")}</div>`}
+const same=(a,b)=>[...a].sort().join(",")===[...b].sort().join(",");
+function last(id,exclude){return records(id,exclude)[0]}
+function records(id,exclude){return state.sessions.filter(s=>s.id!==exclude).flatMap(s=>s.exercises.filter(e=>e.id===id&&e.status==="logged").map(e=>({s,e}))).sort((a,b)=>b.s.date.localeCompare(a.s.date)||String(b.e.loggedAt||"").localeCompare(String(a.e.loggedAt||"")))}
+function summary(e){return e.entries.map(t=>t.reps).join(" / ")+" · "+(e.entries.every(t=>same(t.bands,e.entries[0]?.bands||[]))?bandText(e.entries[0]?.bands||[]):e.entries.map(t=>bandText(t.bands)).join(" / "))}
+function makeExercise(p,sid){let previous=last(p.id,sid)?.e, working=copy(previous?.working||p.bands);return {...copy(p),working,individual:false,status:"pending",notes:"",entries:Array.from({length:p.sets},(_,i)=>({reps:previous?.entries[i]?.reps??previous?.entries.at(-1)?.reps??p.min,bands:copy(working)}))}}
+function newSession(r){const id=uid();const s={id,date:date(),routine:r,status:"draft",notes:"",exercises:(state.plans[r]||[]).map(p=>makeExercise(p,id))};state.sessions.push(s);activeId=id;expanded=new Set(s.exercises.length?[0]:[]);save();render()}
+const session=()=>state.sessions.find(s=>s.id===activeId);
+function recommendation(p,prev){if(!prev||!prev.entries.length)return "";if(prev.entries.some(t=>!same(t.bands,prev.entries[0].bands)))return "Mixed resistance last time — compare like-for-like sets.";if(prev.entries.length>=p.sets&&prev.entries.slice(0,p.sets).every(t=>t.reps>=p.max))return "Top of range last time. If form was clean and it felt manageable, trial a harder setup; otherwise repeat.";if(prev.entries.some(t=>t.reps<p.min))return "Below target on a set last time. Repeat or ease resistance if needed.";return "Aim for a clean extra rep if it feels appropriate."}
+function selectExercise(action){return `<div class="inline"><select aria-label="Exercise to add" data-role="add-exercise">${Object.entries(all()).map(([id,e])=>`<option value="${esc(id)}">${esc(e.name)}</option>`).join("")}</select><button data-action="${action}">Add</button></div>`}
+function renderToday(){
+ const s=session(), day=new Date().getDay(), scheduled=schedule[day];
+ if(!s){const drafts=state.sessions.filter(x=>x.status==="draft").slice().reverse(), todayDone=state.sessions.filter(x=>x.date===date()&&x.status==="completed");
+ return `<div class="eyebrow">${dayNames[day]} · ${date()}</div><h1>${scheduled==="Bike"?"Cardio day":scheduled==="Rest"?"Recovery day":scheduled==="Flexible"?"Flexible day":"Strength "+scheduled}</h1><p class="lead">${names[scheduled]|| (scheduled==="Rest"?"Rest is part of the plan.":scheduled==="Bike"?"Enjoy a normal or moderate Peloton ride.":"Walk, ride, tennis or rest.")}</p>${drafts.map(x=>`<div class="card inline"><div class="grow"><strong>Resume ${esc(x.routine)}</strong><div class="muted">${esc(x.date)} · ${x.exercises.filter(e=>e.status==="logged").length}/${x.exercises.length} logged</div></div><button class="primary" data-action="open" data-id="${esc(x.id)}">Resume</button></div>`).join("")}${todayDone.length?`<p class="muted">Completed today: ${todayDone.map(x=>esc(x.routine)).join(", ")}</p>`:""}<div class="card"><h2>Choose a workout</h2><div class="routine-grid">${Object.keys(names).map(r=>`<button class="routine ${chosen===r?"chosen":""}" data-action="choose" data-id="${r}"><strong>${r==="Custom"?"Custom":"Strength "+r}</strong><span>${esc(names[r])}</span></button>`).join("")}</div><button class="primary full" data-action="start" ${Object.hasOwn(names,chosen)?"":"disabled"}>Start workout</button></div><p class="muted">No daily push-up quota. Strength takes priority; cardio stays flexible.</p>`}
+ const count=s.exercises.filter(e=>e.status==="logged").length, resolved=s.exercises.filter(e=>e.status!=="pending").length;
+ return `<div class="eyebrow">${esc(s.date)} · ${s.status==="draft"?"In progress":"Editing completed workout"}</div><div class="heading"><div><h1>${s.routine==="Custom"?"Custom workout":"Strength "+esc(s.routine)}</h1><p class="lead">${esc(names[s.routine])}</p></div><button data-action="close">Close</button></div><div class="meter"><div style="width:${s.exercises.length?100*resolved/s.exercises.length:0}%"></div></div><p class="muted">${count} logged · ${s.exercises.length-resolved} remaining · ${resolved-count} skipped</p>${s.exercises.map((e,i)=>exerciseCard(s,e,i)).join("")}<div class="card"><h2>Add exercise</h2>${selectExercise("add-session")}<label>Workout notes<textarea data-field="session-notes" placeholder="Optional">${esc(s.notes)}</textarea></label><label>Workout date<input type="date" data-field="session-date" value="${esc(s.date)}"></label></div><button class="primary full" data-action="finish">${s.status==="completed"?"Done editing":"Finish workout"}</button><button class="danger full subtle" data-action="delete-session">Delete this workout</button>`;
+}
+function exerciseCard(s,e,i){const d=ex(e.id), prev=last(e.id,s.id)?.e, open=expanded.has(i);
+return `<article class="card exercise" data-index="${i}"><button class="exercise-head" data-action="expand" aria-expanded="${open}"><div class="grow"><div class="eyebrow">${esc(d.group)} · ${e.sets} × ${e.min===e.max?e.min:e.min+"–"+e.max}${d.side?" / side":""}</div><h2>${esc(d.name)}</h2><div class="bands">${bandPills(e.working)}</div><div class="muted small">${e.status==="logged"?esc(summary(e)):e.status==="skipped"?"Skipped":prev?"Last: "+esc(summary(prev)):"No prior session"}</div></div><span class="status ${e.status}">${e.status==="logged"?"✓":e.status==="skipped"?"—":open?"−":"+"}</span></button>${open?`<div class="exercise-body"><p class="tip">${esc(recommendation(e,prev)||"Start with a comfortable working resistance and clean reps.")}</p><div class="label">Working resistance</div>${bandButtons(e.working,"working-band")}<label class="checkline"><input type="checkbox" data-field="individual" ${e.individual?"checked":""}> Different resistance per set</label><div class="sets">${e.entries.map((t,j)=>`<div data-set="${j}" class="set-row"><div class="inline"><span class="set-label">Set ${j+1}${d.side?" / side":""}</span><button data-action="minus" aria-label="Decrease reps">−</button><input aria-label="Set ${j+1} reps" type="number" inputmode="numeric" min="0" max="200" data-field="reps" value="${t.reps}"><button data-action="plus" aria-label="Increase reps">+</button><button data-action="remove-set" aria-label="Remove set" ${e.entries.length<=1?"disabled":""}>×</button></div>${e.individual?bandButtons(t.bands,"set-band"):""}</div>`).join("")}</div><button data-action="add-set" class="subtle">+ Add set</button><label>Exercise notes<textarea data-field="exercise-notes" placeholder="Form, setup, how it felt…">${esc(e.notes)}</textarea></label><details><summary>Technique & setup</summary><p>${esc(d.guide)}</p></details><div class="inline"><button class="primary grow" data-action="log">${e.status==="logged"?"Update logged exercise":"Log exercise"}</button><button data-action="skip">${e.status==="skipped"?"Unskip":"Skip"}</button></div>${e.status==="logged"?`<button class="subtle" data-action="undo">Undo log</button>`:""}</div>`:""}</article>`}
+function renderHistory(){return `<div class="eyebrow">Your workout journal</div><h1>History</h1><p class="lead">Completed and in-progress workouts. Open any entry to edit it.</p>${state.sessions.slice().sort((a,b)=>b.date.localeCompare(a.date)||state.sessions.indexOf(b)-state.sessions.indexOf(a)).map(s=>`<article class="card"><div class="heading"><div><div class="eyebrow">${esc(s.date)} · ${esc(s.status)}</div><h2>${s.routine==="Custom"?"Custom workout":"Strength "+esc(s.routine)}</h2></div><button data-action="open" data-id="${esc(s.id)}">Open</button></div>${s.exercises.filter(e=>e.status==="logged").map(e=>`<div class="history-line"><strong>${esc(name(e.id))}</strong><span>${esc(summary(e))}</span>${e.notes?`<small>${esc(e.notes)}</small>`:""}</div>`).join("")}${s.notes?`<p class="muted">${esc(s.notes)}</p>`:""}</article>`).join("")||`<div class="card empty">No workouts yet. Your first logged exercise will appear here.</div>`}`}
+function renderProgress(){let hist=records(progressId), last7=new Date();last7.setDate(last7.getDate()-6);const since=[last7.getFullYear(),String(last7.getMonth()+1).padStart(2,"0"),String(last7.getDate()).padStart(2,"0")].join("-");let groups={};for(const s of state.sessions.filter(s=>s.date>=since&&s.date<=date()))for(const e of s.exercises.filter(e=>e.status==="logged")){let g=ex(e.id).group;groups[g]=(groups[g]||0)+e.entries.filter(t=>t.reps>0).length}
+return `<div class="eyebrow">No invented tonnage</div><h1>Progress</h1><div class="card"><h2>Last 7 days · working sets</h2><p class="muted small">Direct sets, bilateral pairs count once. Includes logged sets in open workouts.</p>${Object.entries(groups).map(([g,n])=>`<div class="metric"><span>${esc(g)}</span><div class="track"><i style="width:${Math.min(100,n*10)}%"></i></div><b>${n}</b></div>`).join("")||'<p class="muted">Nothing logged yet.</p>'}</div><div class="card"><label>Exercise<select data-field="progress-id">${Object.entries(all()).map(([id,e])=>`<option value="${esc(id)}" ${id===progressId?"selected":""}>${esc(e.name)}</option>`).join("")}</select></label>${hist.length?`<h2>Recent performance</h2><div class="history-line"><strong>${esc(hist[0].s.date)} · Latest</strong><span>${esc(summary(hist[0].e))}</span></div><p class="muted small">Repetitions below are comparable only with the same resistance, setup and set count.</p>${hist.slice(0,30).map(({s,e})=>`<div class="history-line"><strong>${esc(s.date)} · ${esc(s.routine)}</strong><span>${esc(summary(e))}</span>${e.notes?`<small>${esc(e.notes)}</small>`:""}</div>`).join("")}`:'<p class="muted">No logged history for this exercise yet.</p>'}</div>`}
+function renderPlan(){return `<div class="eyebrow">Phase 3 · January 2027</div><h1>Plan & guide</h1><p class="lead">Changes affect new workouts, not existing sessions.</p><div class="card"><h2>Weekly schedule</h2>${schedule.map((r,i)=>`<div class="schedule-line"><span>${dayNames[i]}</span><b>${names[r]?"Strength "+r+" · "+esc(names[r]):esc(r)}</b></div>`).join("")}</div><div class="card"><h2>Edit routine</h2><div class="routine-grid three">${["A","B","C"].map(r=>`<button class="${planDay===r?"chosen":""}" data-action="plan-day" data-id="${r}">Strength ${r}</button>`).join("")}</div>${state.plans[planDay].map((e,i)=>`<div class="plan-item" data-plan="${i}"><div class="heading"><strong>${esc(name(e.id))}</strong><div class="inline"><button data-action="move-up" aria-label="Move up" ${i===0?"disabled":""}>↑</button><button data-action="move-down" aria-label="Move down" ${i===state.plans[planDay].length-1?"disabled":""}>↓</button><button data-action="remove-plan" aria-label="Remove">×</button></div></div><div class="three fields">${["sets","min","max"].map(k=>`<label>${k==="min"?"Min reps":k==="max"?"Max reps":"Sets"}<input type="number" inputmode="numeric" min="1" max="${k==="sets"?20:200}" data-field="plan-${k}" value="${e[k]}"></label>`).join("")}</div><span class="muted small">Starting bands (used if no history)</span>${bandButtons(e.bands,"plan-band")}</div>`).join("")}${selectExercise("add-plan")}<details><summary>Create a new exercise</summary><label>Name<input data-role="custom-name" maxlength="80"></label><label>Muscle group<input data-role="custom-group" maxlength="40" placeholder="e.g. Legs"></label><label>Resistance<select data-role="custom-kind"><option value="band">Band</option><option value="bodyweight">Bodyweight</option></select></label><label class="checkline"><input type="checkbox" data-role="custom-side"> Reps per side</label><label>Technique notes<textarea data-role="custom-guide"></textarea></label><button data-action="custom">Create and add to routine</button></details><button class="subtle" data-action="reset-plan">Restore default ${planDay}</button></div><div class="card"><h2>Training rules</h2><p>Warm up as needed. Aim for challenging, controlled sets; leave a couple of clean reps rather than forcing failure. Rest roughly 2–3 minutes for demanding movements and 1–2 for isolation work. Once all prescribed sets reach the upper end comfortably, trial a small increase; don't chase band colors. Consistent anchor position, stance and range matter.</p><p>Inspect bands and clips, secure the door so tension pulls it closed, and follow the band's stretch limits. Stop for sharp or recurring joint pain. Recovery days are intentional; no extra daily quota.</p><h2>Exercise guide</h2>${Object.values(all()).map(e=>`<details><summary>${esc(e.name)}</summary><p>${esc(e.guide)}</p></details>`).join("")}</div><div class="card"><h2>Peloton reference</h2><p>Monday and Thursday: normal/moderate rides; Saturday flexible. Strength comes first. No output targets required.</p><details><summary>August steady ride · 30 min</summary><p>0–4 min 33–37; 4–8 40; 8–12 45; 12–16 47; 16–20 45; 20–24 42; 24–27 45; 27–30 33–37.</p></details><details><summary>August progression ladder · 30 min</summary><p>2 minutes each: 33, 37, 40, 45, 50, 52, 50, 45, 40, 45, 50, 45, 40, 37, 33.</p></details><details><summary>August HIIT · 30 min</summary><p>0–4 min 30–35; 4–6 37–40; 6–21 six rounds 1 min hard at 50–55 / 90 sec easy at 30–35; 21–25 40–45; 25–30 30–35.</p></details><details><summary>August tempo · 30 min</summary><p>0–5 min 33–40; 5–10 45–48; 10–12 35–37; 12–17 47–50; 17–19 35–37; 19–24 47–52; 24–27 40–45; 27–30 30–35.</p></details></div>`}
+function renderData(){return `<div class="eyebrow">Your data stays here</div><h1>Data & backup</h1><div class="card"><h2>Local storage</h2><p>${state.sessions.length} workout records · schema v1. This device/browser only. No account, analytics or server sync. Export regularly and before switching devices or clearing browser data.</p><button class="primary full" data-action="export">Export JSON backup</button><label>Restore JSON (replaces current data)<input type="file" accept=".json,application/json" data-field="import"></label><button class="danger full" data-action="reset">Reset all local data</button></div><p class="muted">Alpha 1 · January 2027. For iPhone, use the deployed HTTPS page and Add to Home Screen. Offline launch is not guaranteed.</p>`}
+function render(){document.querySelectorAll("nav button").forEach(b=>{b.classList.toggle("active",b.dataset.view===view);b.setAttribute("aria-current",b.dataset.view===view?"page":"false")});$("#main").innerHTML=({today:renderToday,history:renderHistory,progress:renderProgress,plan:renderPlan,data:renderData})[view]();notice()}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function toggle(arr,c){return arr.includes(c)?arr.filter(v=>v!==c):[...arr,c]}
+function download(){const raw=blocked?localStorage.getItem(key)||JSON.stringify(state):JSON.stringify(state,null,2);const url=URL.createObjectURL(new Blob([raw],{type:"application/json"}));let a=document.createElement("a");a.href=url;a.download="fitness-backup-"+date()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function appendPlan(id){const original=Object.values(defaults).flat().find(e=>e.id===id);state.plans[planDay].push(copy(original||p(id,3,10,15,ex(id).kind==="band"?["yellow"]:[])))}
+document.addEventListener("click",ev=>{
+ const b=ev.target.closest("button");if(!b)return;if(b.dataset.view){go(b.dataset.view);return}const a=b.dataset.action;if(!a)return;if(blocked&&!["export","reset"].includes(a)){alert("Storage is blocked. Export or restore your data first.");return}
+ const s=session(), index=Number(b.closest("[data-index]")?.dataset.index), e=s?.exercises[index], j=Number(b.closest("[data-set]")?.dataset.set), t=e?.entries[j], pi=Number(b.closest("[data-plan]")?.dataset.plan), pe=state.plans[planDay][pi], id=b.dataset.id;
+ let redraw=true, persist=true;
+ switch(a){
+ case "choose":chosen=id;persist=false;break;
+ case "start":newSession(chosen);return;
+ case "open":activeId=id;expanded=new Set();go("today");return;
+ case "close":activeId=null;expanded.clear();persist=false;break;
+ case "expand":expanded.has(index)?expanded.delete(index):expanded.add(index);persist=false;break;
+ case "working-band":e.working=toggle(e.working,b.dataset.color);if(!e.individual)e.entries.forEach(t=>t.bands=copy(e.working));break;
+ case "set-band":t.bands=toggle(t.bands,b.dataset.color);break;
+ case "minus":t.reps=Math.max(0,t.reps-1);break;
+ case "plus":t.reps=Math.min(200,t.reps+1);break;
+ case "add-set":if(e.entries.length<20)e.entries.push(copy(e.entries.at(-1)||{reps:e.min,bands:e.working}));break;
+ case "remove-set":if(e.entries.length>1)e.entries.splice(j,1);break;
+ case "log":if(!e.entries.some(t=>t.reps>0)){alert("Enter at least one completed set, or skip.");return}e.entries=e.entries.filter(t=>t.reps>0);e.status="logged";e.loggedAt=new Date().toISOString();e.working=copy(e.entries.at(-1).bands);expanded.delete(index);break;
+ case "skip":e.status=e.status==="skipped"?"pending":"skipped";expanded.delete(index);break;
+ case "undo":e.status="pending";delete e.loggedAt;break;
+ case "add-session":{let id=$('[data-role="add-exercise"]').value, original=Object.values(defaults).flat().find(e=>e.id===id)||p(id,3,10,15,ex(id).kind==="band"?["yellow"]:[]);s.exercises.push(makeExercise(original,s.id));expanded.add(s.exercises.length-1);break}
+ case "finish":if(s.exercises.some(e=>e.status==="pending")&&!confirm("Finish with unlogged exercises? They will be marked skipped."))return;s.exercises.filter(e=>e.status==="pending").forEach(e=>e.status="skipped");s.status="completed";activeId=null;expanded.clear();view="history";break;
+ case "delete-session":if(!confirm("Delete this workout and its logged sets?"))return;state.sessions=state.sessions.filter(x=>x.id!==s.id);activeId=null;expanded.clear();break;
+ case "plan-day":planDay=id;persist=false;break;
+ case "plan-band":pe.bands=toggle(pe.bands,b.dataset.color);break;
+ case "move-up":case "move-down":{let dest=pi+(a==="move-up"?-1:1), arr=state.plans[planDay];if(dest>=0&&dest<arr.length)[arr[pi],arr[dest]]=[arr[dest],arr[pi]];break}
+ case "remove-plan":state.plans[planDay].splice(pi,1);break;
+ case "add-plan":appendPlan($('[data-role="add-exercise"]').value);break;
+ case "custom":{let n=$('[data-role="custom-name"]').value.trim();if(!n){alert("Enter an exercise name.");return}let id="custom-"+uid();state.custom[id]={name:n,group:$('[data-role="custom-group"]').value.trim()||"Other",kind:$('[data-role="custom-kind"]').value,side:$('[data-role="custom-side"]').checked,guide:$('[data-role="custom-guide"]').value};appendPlan(id);break}
+ case "reset-plan":if(!confirm("Restore default routine "+planDay+"? History stays unchanged."))return;state.plans[planDay]=copy(defaults[planDay]);break;
+ case "export":download();return;
+ case "reset":if(!confirm("Permanently clear workouts and custom plans on this device? Export first if needed."))return;state=fresh();blocked=false;activeId=null;expanded.clear();break;
+ default:return;
+ }
+ if(persist)save();if(redraw)render();
+});
+document.addEventListener("input",ev=>{const el=ev.target,f=el.dataset.field;if(blocked||!f)return;const s=session(),e=s?.exercises[Number(el.closest("[data-index]")?.dataset.index)],t=e?.entries[Number(el.closest("[data-set]")?.dataset.set)];if(f==="exercise-notes")e.notes=el.value;else if(f==="session-notes")s.notes=el.value;else if(f==="reps"){if(el.value==="")return;const n=Number(el.value);if(!Number.isInteger(n)||n<0||n>200)return;t.reps=n}else return;save()});
+document.addEventListener("change",async ev=>{const el=ev.target,f=el.dataset.field;if(!f)return;
+ if(f==="import"){try{const file=el.files[0];if(!file)return;const imported=validate(JSON.parse(await file.text()));if(confirm("Replace all local data with this backup?")){state=imported;blocked=false;activeId=null;expanded.clear();if(!Object.hasOwn(all(),progressId))progressId="push";save();render()}}catch(e){alert("Could not import: "+e.message);el.value=""}return}
+ if(blocked)return;const s=session(),e=s?.exercises[Number(el.closest("[data-index]")?.dataset.index)],t=e?.entries[Number(el.closest("[data-set]")?.dataset.set)],pe=state.plans[planDay][Number(el.closest("[data-plan]")?.dataset.plan)];
+ if(f==="individual"){e.individual=el.checked;if(!e.individual)e.entries.forEach(t=>t.bands=copy(e.working));save();render()}
+ else if(f==="session-date"){if(el.value){s.date=el.value;save()}else el.value=s.date}
+ else if(f==="progress-id"){progressId=el.value;render()}
+ else if(f==="reps"){el.value=t.reps}
+ else if(f.startsWith("plan-")){let k=f.slice(5),n=Number(el.value);if(!Number.isInteger(n)||n<1||n>(k==="sets"?20:200)){el.value=pe[k];return}pe[k]=n;if(pe.min>pe.max){if(k==="min")pe.max=n;else pe.min=n}save();render()}
+});
+window.addEventListener("storage",ev=>{if(ev.key!==key)return;try{state=ev.newValue?validate(JSON.parse(ev.newValue)):fresh();if(activeId&&!session())activeId=null;render()}catch(e){storageError="Data changed in another tab and could not be loaded.";notice()}});
+render();
+})();</script></body></html>
